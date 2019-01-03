@@ -117,3 +117,40 @@ for line in pathwellfile:
                          "#FFFFFF", False, False, 0, 1, str(priority), [], False)
     print newtask
 ```
+
+# List Cracked Hashes per Task
+```
+import config as cfg
+from htpclientapi.functions import *
+
+apikey = cfg.data['apikey']
+certpath = cfg.data['certpath']
+taskId = '361'
+
+endpoint = cfg.data['host'] + ':' + cfg.data['port'] + '/api/user.php'
+data = listtasks(endpoint, certpath, apikey)
+
+results = gettaskcracked(endpoint, certpath, apikey, taskId)
+
+if results['response'] == 'OK':
+    for result in results['cracked']:
+        print result
+```
+# Get all cracked hashes for NTLM hashlists
+```
+import config as cfg
+from htpclientapi.functions import *
+
+
+apikey = cfg.data['apikey']
+certpath = cfg.data['certpath']
+
+endpoint = cfg.data['host'] + ':' + cfg.data['port'] + '/api/user.php'
+data = listhashlists(endpoint, certpath, apikey)
+
+for hashlist in data['hashlists']:
+  if hashlist['hashtypeId'] == 1000:
+    crackeddata = gethashlistcracked(endpoint, certpath, apikey, hashlist['hashlistId'])
+    for crackedhashlist in crackeddata['cracked']:
+      print crackedhashlist['plain']
+```
