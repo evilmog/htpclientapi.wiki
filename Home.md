@@ -44,6 +44,7 @@ now we do this
 python getcert.py > cert.pem
 ```
 
+#  List Users
 now as an example we will list the users
 
 ```
@@ -69,6 +70,7 @@ for user in data["users"]:
     print " "
 ```
 
+# Create Hashlist
 This is a fairly easy example, lets say now that we want to create a hashlist, we can do the following:
 
 ```
@@ -88,6 +90,7 @@ result = createhashlist(endpoint, certpath, apikey, "EvilMog - Hashes - NTLM", F
 print result
 ```
 
+# Create Multiple Attacks like Pathwell
 If we wanted to create 100 mask attacks on the hashlist we could do something like this. First get the pathwell masks from https://blog.korelogic.com/blog/2014/04/04/pathwell_topologies and make a file called pathwell.txt and from there run this script
 
 ```
